@@ -1,10 +1,10 @@
 # Diego's Home Assistant Apps
 
-Run [slskd](https://github.com/slskd/slskd) — a modern web-based client for the
-[Soulseek](https://www.slsknet.org/) file sharing network — as a Home Assistant app
-(formerly known as add-ons), with ingress (UI in the sidebar) and downloads/shares
-in your `/media` folder. Pair it with [Soularr](https://github.com/mrusse/soularr)
-to automatically download your Lidarr wanted list through Soulseek.
+A collection of Home Assistant apps (formerly known as add-ons), mostly centered on
+music: a self-hosted [Soulseek](https://www.slsknet.org/) download stack —
+[slskd](https://github.com/slskd/slskd) plus companions that connect it to Lidarr,
+Spotify, Plex, Jellyfin, and Navidrome — a nightly build of Lidarr with plugin
+support, and a small pool-occupancy tracker.
 
 ## Installation
 
@@ -17,9 +17,8 @@ Assistant versions: **Settings → Add-ons → Add-on Store**) and add
 https://github.com/dgaus/ha-apps
 ```
 
-Then install **slskd** from the store, set your Soulseek credentials in the
-Configuration tab, and start it. See each app's Documentation tab for details
-(port forwarding, storage layout, authentication).
+Then install the apps you want from the store. See each app's Documentation tab
+for details (configuration, port forwarding, storage layout, authentication).
 
 ## Apps
 
@@ -36,7 +35,10 @@ Configuration tab, and start it. See each app's Documentation tab for details
 
 slskd itself is developed by the [slskd project](https://github.com/slskd/slskd)
 (AGPL-3.0), Soularr by [mrusse](https://github.com/mrusse/soularr) (GPL-3.0),
-SoulSync by [Nezreka](https://github.com/Nezreka/SoulSync), and Soulbeet by
-[terry90](https://github.com/terry90/soulbeet); this repository only packages the
-official Docker images as Home Assistant apps. The icons are the respective
+SoulSync by [Nezreka](https://github.com/Nezreka/SoulSync), Soulbeet by
+[terry90](https://github.com/terry90/soulbeet), and Lidarr by the
+[Lidarr team](https://lidarr.audio/) (packaged here via the
+[linuxserver.io](https://docs.linuxserver.io/images/docker-lidarr/) nightly image);
+this repository only packages the official Docker images as Home Assistant apps.
+Swim Times is developed in this repository. The icons are the respective
 projects' logos.
