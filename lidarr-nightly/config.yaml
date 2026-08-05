@@ -1,5 +1,5 @@
 name: Lidarr (nightly + plugins)
-version: "1.0.1"
+version: "1.0.2"
 slug: lidarr-nightly
 description: Lidarr on the nightly branch, with plugin support enabled
 url: https://wiki.servarr.com/lidarr/plugins
@@ -22,3 +22,8 @@ map:
     read_only: false
   - type: media
     read_only: false
+backup_exclude:
+  - MediaCover
+  - Backups
+  - logs
+  - "logs.db*"

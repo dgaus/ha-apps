@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2
+
+- Exclude Lidarr's artwork cache (`MediaCover/`), internal backups (`Backups/`), text
+  logs (`logs/`), and log database (`logs.db*`) from Home Assistant backups, following
+  the convention of the established Sonarr/Radarr add-ons. These accounted for ~4 GB of
+  a ~4.5 GB backup; artwork and logs are regenerated automatically, and the live
+  database, settings, and plugins are still included.
+
 ## 1.0.1
 
 - Documentation only: reworded the description and docs to be plugin-agnostic. The add-on
