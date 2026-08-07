@@ -1,0 +1,13 @@
+configuration:
+  domain:
+    name: HTTPS domain
+    description: Domain name your certificate is issued for (e.g. stremio.example.com). Leave empty to serve plain HTTP only.
+  certfile:
+    name: Certificate file
+    description: Certificate (full chain) file inside Home Assistant's /ssl folder.
+  keyfile:
+    name: Private key file
+    description: Private key file inside Home Assistant's /ssl folder.
+network:
+  11470/tcp: Stremio server HTTP API
+  12470/tcp: HTTPS endpoint (map it when a certificate is configured)

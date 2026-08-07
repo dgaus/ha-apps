@@ -1,5 +1,5 @@
 name: Stremio Server
-version: "4.21.0"
+version: "4.21.0.1"
 slug: stremio-server
 description: Stremio streaming server for media content
 url: https://github.com/dgaus/ha-apps
@@ -12,8 +12,19 @@ ports:
   12470/tcp: null
 ports_description:
   11470/tcp: Stremio server HTTP API — point your Stremio app's streaming server URL here
-  12470/tcp: HTTPS endpoint (optional — map it if you use the Stremio web app, which requires HTTPS)
+  12470/tcp: HTTPS endpoint (optional — map it together with the HTTPS options below)
+map:
+  - type: ssl
+    read_only: true
 environment:
   APP_PATH: /data/stremio
+options:
+  domain: ""
+  certfile: fullchain.pem
+  keyfile: privkey.pem
+schema:
+  domain: str?
+  certfile: str
+  keyfile: str
 startup: application
 boot: auto

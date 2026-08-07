@@ -7,4 +7,9 @@ LABEL \
     io.hass.type="addon" \
     io.hass.arch="${BUILD_ARCH}"
 
+COPY run.sh /run.sh
+RUN chmod a+x /run.sh
+
 EXPOSE 11470 12470
+
+ENTRYPOINT ["/run.sh"]
