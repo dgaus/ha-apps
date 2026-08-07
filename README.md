@@ -30,6 +30,7 @@ for details (configuration, port forwarding, storage layout, authentication).
 | [Soulbeet](./soulbeet) | Soulseek → beets → Navidrome downloader, library manager and discovery engine |
 | [Lidarr (nightly)](./lidarr-nightly) | Lidarr on the nightly branch with plugin support |
 | [Swim Times](./swim-times) | Track pool occupancy and find the best times to swim |
+| [Stremio Server](./stremio-server) | Stremio streaming server for media content |
 
 ## Credits
 
