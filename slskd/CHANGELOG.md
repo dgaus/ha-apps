@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.26.0
+
+- Upgrade to upstream [slskd 0.26.0](https://github.com/slskd/slskd/releases/tag/0.26.0).
+- New dashboard landing page with transfer statistics and real-time speeds.
+- Redesigned Browse screen with virtualized directory tree and recursive
+  subdirectory downloads.
+- Failed downloads can now be retried automatically (configurable in
+  `slskd.yml` under `transfers.download.retry`).
+- New `transfers.download.destination.subdirectory` option to control where
+  completed downloads are placed.
+- **Breaking**: if you set `permissions.file.mode` in `slskd.yml`, move it to
+  `transfers.download.destination.permissions.mode` — slskd will refuse to
+  start until this is fixed.
+
 ## 0.25.1.2
 
 - Remove the `remote_configuration` option added in 0.25.1.1 — the upstream

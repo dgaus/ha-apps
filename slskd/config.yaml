@@ -1,5 +1,5 @@
 name: slskd
-version: "0.25.1.2"
+version: "0.26.0"
 slug: slskd
 description: A modern client-server application for the Soulseek file sharing network
 url: https://github.com/slskd/slskd

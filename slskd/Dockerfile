@@ -1,4 +1,4 @@
-FROM slskd/slskd:0.25.1
+FROM slskd/slskd:0.26.0
 
 ARG BUILD_ARCH
 ARG BUILD_VERSION
