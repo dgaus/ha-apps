@@ -33,10 +33,8 @@ the games inside:
 ```
 
 - **Any system RetroArch supports works.** Folder names are free-form: they are what
-  the Content Downloader shows. Depending on the RetroArch version, a downloaded
-  game lands in a folder of that name or directly in the downloads folder. The
-  App Store tvOS build does the latter, so avoid the same file name in two
-  systems.
+  the Content Downloader shows, and the folder each game is downloaded into (see
+  [System folders](#system-folders)).
 - **Keep file names stable.** RetroArch names saves and save states after the ROM
   file, so renaming a ROM orphans its saves.
 - The library is indexed automatically: add, remove or rename games (for example
@@ -103,13 +101,26 @@ build.
 
 **Main Menu → Online Updater → Content Downloader** lists your systems. Pick one,
 then a game. Downloaded games are marked `[#]` in the list and land in RetroArch's
-downloads directory. Load them with **Load Content**, or scan that folder into
+downloads directory, in a folder named after the system. Load them with **Load Content**, or scan that folder into
 playlists with **Import Content → Manual Scan**. A playlist also records which
 core runs each game.
 
 Saves and save states are kept per core and named after the ROM file. To find
 your existing saves, load each game with the same core and the same ROM file
 name as before.
+
+### System folders
+
+RetroArch 1.22 (the current release, including the App Store build) saves every
+download straight into the downloads folder, with no folder per system. To keep
+systems apart, **Download into system folders** (on by default) lists each game
+with its system folder in front (`snes/Super Metroid (USA).sfc`), so RetroArch
+saves it to `downloads/snes/`. The prefix also shows in the Content Downloader's
+list.
+
+RetroArch releases after 1.22.2 are expected to create the system folder on their
+own. Once all your devices run one, turn the option off, or games end up in
+`downloads/snes/snes/`.
 
 ### Zip files and arcade games
 
@@ -137,6 +148,7 @@ has a tvOS app.
 | BIOS folder | Optional folder of BIOS files for the System Files Downloader. |
 | Exclude | File name patterns (`*` and `?` wildcards, case-insensitive) left out of the lists. |
 | Rescan interval | Seconds between full rescans. Changes are normally picked up within seconds anyway. |
+| Download into system folders | Save each game in a folder named after its system. On by default; see [System folders](#system-folders). |
 | Log requests | Log every request RetroArch makes, for troubleshooting. |
 
 ## Storage

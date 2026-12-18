@@ -12,7 +12,13 @@
 # RetroArch splits each index on '\n' and drops a last line that has no
 # newline after it, so every line written here ends with one.
 #
-# Environment: CONTENT_DIR, BIOS_DIR (optional), INDEX_DIR, EXCLUDE (one
+# With SYSTEM_FOLDERS=true each game is listed as <system>/<file> rather than
+# <file>. RetroArch 1.22 and older save a download at downloads/<index line>,
+# so this puts each game in a folder named after its system there. (Their
+# download URL then repeats the folder: cores/<system>/<system>/<file>, which
+# nginx maps back to the library.)
+#
+# Environment: CONTENT_DIR, BIOS_DIR (optional), INDEX_DIR, SYSTEM_FOLDERS, EXCLUDE (one
 # glob per line, matched case-insensitively against file names),
 # RESCAN_INTERVAL (seconds).
 set -uo pipefail
@@ -20,6 +26,7 @@ set -uo pipefail
 : "${CONTENT_DIR:?}" "${INDEX_DIR:?}" "${RESCAN_INTERVAL:=3600}"
 BIOS_DIR="${BIOS_DIR:-}"
 EXCLUDE="${EXCLUDE:-}"
+SYSTEM_FOLDERS="${SYSTEM_FOLDERS:-false}"
 
 log() { echo "[indexer] $*"; }
 
@@ -63,7 +70,13 @@ generate() {
             list="$(list_files "$dir")"
             [ -n "$list" ] || continue
             mkdir -p "$staging/cores/$name"
-            printf '%s\n' "$list" > "$staging/cores/$name/.index"
+            if [ "$SYSTEM_FOLDERS" = "true" ]; then
+                while IFS= read -r line; do
+                    printf '%s/%s\n' "$name" "$line"
+                done <<< "$list" > "$staging/cores/$name/.index"
+            else
+                printf '%s\n' "$list" > "$staging/cores/$name/.index"
+            fi
             printf '%s\n' "$name" >> "$staging/cores/.index-dirs"
             count="$(printf '%s\n' "$list" | wc -l)"
             systems=$((systems + 1))

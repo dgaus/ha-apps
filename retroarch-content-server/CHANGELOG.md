@@ -1,3 +1,10 @@
+## 1.1.0
+
+- New **Download into system folders** option, on by default: RetroArch 1.22
+  saves every download into one folder, so games are now listed as
+  `<system>/<file>` to make it save them under `downloads/<system>/`. Turn it off
+  once your devices run a RetroArch release that creates these folders itself.
+
 ## 1.0.0
 
 - Initial release: serves a ROM library (one folder per system, any system

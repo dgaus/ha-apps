@@ -11,6 +11,9 @@ configuration:
   rescan_interval:
     name: Rescan interval
     description: Seconds between full rescans of the library. Changes are normally picked up within seconds; this is the fallback for network shares.
+  system_folders:
+    name: Download into system folders
+    description: Save each game in a folder named after its system (downloads/snes/...) instead of all in one folder. For RetroArch 1.22 and older; turn off once your devices run a RetroArch release that creates these folders itself, or games end up in downloads/snes/snes/.
   log_requests:
     name: Log requests
     description: Log every request RetroArch makes, for troubleshooting.

@@ -26,6 +26,8 @@ BIOS_DIR="$(opt '.bios_dir')"
 BIOS_DIR="${BIOS_DIR%/}"
 RESCAN_INTERVAL="$(opt '.rescan_interval')"
 EXCLUDE="$(jq -r '.exclude[]?' "$OPTIONS")"
+# On unless explicitly turned off (jq's // treats false as missing).
+SYSTEM_FOLDERS="$(jq -r 'if .system_folders == false then "false" else "true" end' "$OPTIONS")"
 INDEX_ROOT=/data/www
 
 # nginx's alias takes the path literally into its config; refuse characters
@@ -77,6 +79,14 @@ else
     echo "BIOS files: none configured; System Files come from libretro's buildbot"
 fi
 
+# With system_folders, RetroArch asks for cores/<system>/<system>/<file>
+# (see indexer.sh): drop the repeated folder. Only then: without the option,
+# such a URL is a real subfolder named like its system.
+SYSTEM_FOLDERS_LOCATION=""
+if [ "$SYSTEM_FOLDERS" = "true" ]; then
+    SYSTEM_FOLDERS_LOCATION='        location ~ "^/assets/cores/([^/]+)/\1/(.+)$" { alias "'"$CONTENT_DIR"'/$1/$2"; }'
+fi
+
 mkdir -p /run/nginx
 cat > /etc/nginx/retroarch.conf <<EOF
 worker_processes 1;
@@ -125,6 +135,7 @@ http {
         # logging a "directory index is forbidden" error every time.
         location ~ "^/assets/(cores|system)/(.*/)?$" { return 404; }
 
+$SYSTEM_FOLDERS_LOCATION
         location /assets/cores/ { alias "$CONTENT_DIR/"; }
 $SYSTEM_LOCATION
 $(proxy_location frontend)
@@ -133,8 +144,11 @@ $(proxy_location frontend)
 EOF
 
 echo "ROM library: $CONTENT_DIR"
+if [ "$SYSTEM_FOLDERS" = "true" ]; then
+    echo "Games download into a folder per system (RetroArch 1.22 and older)"
+fi
 
-export CONTENT_DIR BIOS_DIR EXCLUDE RESCAN_INTERVAL
+export CONTENT_DIR BIOS_DIR EXCLUDE RESCAN_INTERVAL SYSTEM_FOLDERS
 export INDEX_DIR="$INDEX_ROOT/assets"
 
 # Build the first index before serving, so RetroArch never sees an empty
