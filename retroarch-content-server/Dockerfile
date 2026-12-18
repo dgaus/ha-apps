@@ -7,7 +7,7 @@ LABEL \
     io.hass.type="addon" \
     io.hass.arch="${BUILD_ARCH}"
 
-RUN apk add --no-cache bash jq nginx inotify-tools tini
+RUN apk add --no-cache bash jq nginx inotify-tools openssl tini
 
 COPY run.sh indexer.sh /
 RUN chmod a+x /run.sh /indexer.sh

@@ -1,3 +1,14 @@
+## 1.2.0
+
+- WebDAV server for RetroArch's Cloud Sync at `/webdav/` on the same port, so
+  saves and states sync across Apple TV, iPhone, iPad, Android and PC. Off until
+  the new **Cloud sync username** and **Cloud sync password** options are set.
+- Synced files are stored in the app's config folder
+  (`addon_configs/<...>_retroarch-content-server/cloud-sync`) and included in its
+  backups.
+- Stop cleanly when Home Assistant stops the app (Supervisor warned that it
+  "did not handle SIGTERM").
+
 ## 1.1.0
 
 - New **Download into system folders** option, on by default: RetroArch 1.22

@@ -87,6 +87,65 @@ if [ "$SYSTEM_FOLDERS" = "true" ]; then
     SYSTEM_FOLDERS_LOCATION='        location ~ "^/assets/cores/([^/]+)/\1/(.+)$" { alias "'"$CONTENT_DIR"'/$1/$2"; }'
 fi
 
+webdav_location() {
+    cat <<EOF
+        # ^~ keeps the dotfile and folder rules above away from synced files.
+        location ^~ /webdav/ {
+            alias $SYNC_DIR/;
+            auth_basic "RetroArch cloud sync";
+            auth_basic_user_file /run/nginx-htpasswd;
+            dav_methods PUT DELETE MKCOL COPY MOVE;
+            create_full_put_path on;
+            client_max_body_size 0;
+            client_body_temp_path /config/.cloud-sync-tmp;
+            # Reads of files that don't exist yet are normal (the first sync).
+            log_not_found off;
+            # RetroArch creates each folder on the path before every upload.
+            # Answer "exists" (405, which it expects) without nginx logging a
+            # mkdir error each time.
+            set \$mkcol_existing "";
+            if (\$request_method = MKCOL) { set \$mkcol_existing M; }
+            if (-d \$request_filename) { set \$mkcol_existing "\${mkcol_existing}D"; }
+            if (\$mkcol_existing = MD) { return 405; }
+            # RetroArch checks the server with OPTIONS before each sync and
+            # needs a 2xx; nginx's WebDAV module answers 405. Answer it here,
+            # after authentication, so a wrong password still fails the check.
+            error_page 405 = @webdav_405;
+        }
+        location @webdav_405 {
+            if (\$request_method = OPTIONS) {
+                add_header DAV 1;
+                add_header Allow "OPTIONS, GET, HEAD, PUT, DELETE, MKCOL, COPY, MOVE";
+                return 200;
+            }
+            return 405;
+        }
+EOF
+}
+
+# WebDAV for RetroArch's Cloud Sync (saves, states...), at /webdav/, when a
+# username and password are set. Files live in the app's config folder
+# (/addon_configs/<slug>/cloud-sync on the host), which the app's backups
+# include.
+SYNC_DIR=/config/cloud-sync
+SYNC_USER="$(opt '.cloud_sync_username')"
+SYNC_PASSWORD="$(opt '.cloud_sync_password')"
+if [ -n "$SYNC_USER" ] && [ -n "$SYNC_PASSWORD" ]; then
+    case "$SYNC_USER" in
+        *:*) echo "ERROR: cloud_sync_username must not contain ':'" >&2; exit 1 ;;
+    esac
+    mkdir -p "$SYNC_DIR" /config/.cloud-sync-tmp
+    printf '%s:%s\n' "$SYNC_USER" \
+        "$(printf '%s\n' "$SYNC_PASSWORD" | openssl passwd -apr1 -stdin)" \
+        > /run/nginx-htpasswd
+    chmod 600 /run/nginx-htpasswd
+    echo "Cloud sync (WebDAV): enabled at /webdav/ for user '$SYNC_USER', storing in /addon_configs/.../cloud-sync"
+    WEBDAV_LOCATION="$(webdav_location)"
+else
+    WEBDAV_LOCATION='        location ^~ /webdav/ { return 404; }'
+    echo "Cloud sync (WebDAV): off (set cloud_sync_username and cloud_sync_password to enable)"
+fi
+
 mkdir -p /run/nginx
 cat > /etc/nginx/retroarch.conf <<EOF
 worker_processes 1;
@@ -137,6 +196,8 @@ http {
 
 $SYSTEM_FOLDERS_LOCATION
         location /assets/cores/ { alias "$CONTENT_DIR/"; }
+
+$WEBDAV_LOCATION
 $SYSTEM_LOCATION
 $(proxy_location frontend)
     }
@@ -163,6 +224,14 @@ done
 nginx -c /etc/nginx/retroarch.conf &
 NGINX=$!
 echo "Serving on port $PORT"
+
+# Stopping the app sends SIGTERM: shut both down and exit cleanly.
+shutdown() {
+    kill -TERM "$NGINX" "$INDEXER" 2>/dev/null
+    wait
+    exit 0
+}
+trap shutdown TERM INT
 
 # Stop the app (so the Supervisor can restart it) if either process dies.
 set +e

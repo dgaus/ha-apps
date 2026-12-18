@@ -14,8 +14,14 @@ configuration:
   system_folders:
     name: Download into system folders
     description: Save each game in a folder named after its system (downloads/snes/...) instead of all in one folder. For RetroArch 1.22 and older; turn off once your devices run a RetroArch release that creates these folders itself, or games end up in downloads/snes/snes/.
+  cloud_sync_username:
+    name: Cloud sync username
+    description: Set this and the password to turn on WebDAV for RetroArch's Cloud Sync at http://<home-assistant-ip>:8090/webdav/. Saves are stored in this app's config folder.
+  cloud_sync_password:
+    name: Cloud sync password
+    description: Password RetroArch uses for Cloud Sync. Sent unencrypted, so keep the port on your home network or VPN.
   log_requests:
     name: Log requests
     description: Log every request RetroArch makes, for troubleshooting.
 network:
-  8090/tcp: Content server (RetroArch's buildbot assets URL)
+  8090/tcp: Content server (RetroArch's buildbot assets URL) and Cloud Sync WebDAV

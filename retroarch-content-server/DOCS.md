@@ -12,6 +12,9 @@ app stands in for libretro's server. It lists your library instead, and forwards
 everything else RetroArch's Online Updater fetches (assets, overlays, shaders,
 databases...) to libretro, so those updates keep working.
 
+It can also keep your saves and save states in step across those devices, as a
+WebDAV server for RetroArch's **Cloud Sync** (see [Cloud sync](#cloud-sync)).
+
 ## Library layout
 
 Put one folder per system under the content folder (default `/media/roms`), with
@@ -132,10 +135,51 @@ library has no zipped console games that need unpacking, turn that setting off
 (`network_buildbot_auto_extract_archive = "false"` in `retroarch.cfg`) to keep
 the downloads folder tidy.
 
+## Cloud sync
+
+RetroArch's **Cloud Sync** keeps saves, save states and per-game settings in step
+between devices through a WebDAV server. Its iCloud backend only reaches Apple
+devices; WebDAV works on all of them (tvOS, iOS, Android, PC).
+
+### Turning it on
+
+Set **Cloud sync username** and **Cloud sync password** in this app's options and
+restart it. The WebDAV URL is `http://<home-assistant-ip>:8090/webdav/`, with the
+trailing slash. Synced files are stored in this app's config folder, reachable as
+`addon_configs/<...>_retroarch-content-server/cloud-sync` in the Samba app, and
+included in this app's backups.
+
+### On each device
+
+**Settings → Saving → Cloud Sync**:
+
+1. Turn on **Cloud Sync**, and leave **Destructive Cloud Sync** off. Then a file
+   another device replaced or deleted is kept locally as a backup instead of lost.
+2. **Cloud Sync Backend**: WebDAV.
+3. **Cloud Sync URL**, **Username** and **Password**: as above.
+
+Start with the device that has the most up-to-date saves. Its first sync uploads
+them, and every other device then pulls them down. Switching a device from the
+iCloud backend is safe: files the server doesn't have yet are uploaded, never
+deleted. A file that differs between a device and the server, with neither copy
+known to be newer, is reported as a conflict and left alone on both sides.
+
+Sync happens when RetroArch starts and when content is closed: use **Close
+Content** before quitting RetroArch, or the last session's saves may not be
+uploaded.
+
+### What gets synced
+
+Saves and states are named after the ROM file and sorted by core (with the
+default sorting settings), so keep ROM file names and sorting settings the same
+on every device, and load each game with the same core. RetroArch never syncs
+`retroarch.cfg` or its history playlists.
+
 ## Security
 
-The server has no login, and anyone who can reach the port can download your
-library. Keep port 8090 on your home network: don't forward it on your router.
+The content server has no login, and anyone who can reach the port can download
+your library. Cloud sync has a password, but it travels unencrypted, like
+everything on this port. Keep port 8090 on your home network: don't forward it on your router.
 For access away from home, use a VPN such as the
 [Tailscale app](https://github.com/hassio-addons/addon-tailscale). Tailscale also
 has a tvOS app.
@@ -149,6 +193,7 @@ has a tvOS app.
 | Exclude | File name patterns (`*` and `?` wildcards, case-insensitive) left out of the lists. |
 | Rescan interval | Seconds between full rescans. Changes are normally picked up within seconds anyway. |
 | Download into system folders | Save each game in a folder named after its system. On by default; see [System folders](#system-folders). |
+| Cloud sync username / password | Turn on WebDAV for RetroArch's Cloud Sync at `/webdav/`. See [Cloud sync](#cloud-sync). |
 | Log requests | Log every request RetroArch makes, for troubleshooting. |
 
 ## Storage
@@ -156,5 +201,6 @@ has a tvOS app.
 | Path | Purpose |
 |------|---------|
 | `/data/www` | Generated index files, rebuilt on every start. |
+| `/config/cloud-sync` | Cloud sync files (saves, states...). In the Samba app: `addon_configs/<...>_retroarch-content-server/cloud-sync`. Included in this app's backups. |
 
 The library itself is mounted read-only. This app never changes your ROMs.
