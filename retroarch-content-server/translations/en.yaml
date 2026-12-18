@@ -1,0 +1,18 @@
+configuration:
+  content_dir:
+    name: Content folder
+    description: Folder holding one subfolder per system (e.g. snes, genesis, n64, mame), with the games inside. Must be under /media or /share.
+  bios_dir:
+    name: BIOS folder
+    description: Optional folder of BIOS files offered by RetroArch's System Files Downloader. Leave empty to offer libretro's own system files.
+  exclude:
+    name: Exclude
+    description: File name patterns (* and ? wildcards, case-insensitive) to leave out of the game lists.
+  rescan_interval:
+    name: Rescan interval
+    description: Seconds between full rescans of the library. Changes are normally picked up within seconds; this is the fallback for network shares.
+  log_requests:
+    name: Log requests
+    description: Log every request RetroArch makes, for troubleshooting.
+network:
+  8090/tcp: Content server (RetroArch's buildbot assets URL)

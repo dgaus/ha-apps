@@ -31,6 +31,7 @@ for details (configuration, port forwarding, storage layout, authentication).
 | [Lidarr (nightly)](./lidarr-nightly) | Lidarr on the nightly branch with plugin support |
 | [Swim Times](./swim-times) | Track pool occupancy and find the best times to swim |
 | [Stremio Server](./stremio-server) | Stremio streaming server for media content |
+| [RetroArch Content Server](./retroarch-content-server) | Serve your ROM library to RetroArch's Content Downloader on every device |
 
 ## Credits
 
@@ -41,5 +42,5 @@ SoulSync by [Nezreka](https://github.com/Nezreka/SoulSync), Soulbeet by
 [Lidarr team](https://lidarr.audio/) (packaged here via the
 [linuxserver.io](https://docs.linuxserver.io/images/docker-lidarr/) nightly image);
 this repository only packages the official Docker images as Home Assistant apps.
-Swim Times is developed in this repository. The icons are the respective
-projects' logos.
+Swim Times and RetroArch Content Server are developed in this repository. The
+icons are the respective projects' logos.

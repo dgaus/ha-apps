@@ -1,0 +1,34 @@
+name: RetroArch Content Server
+version: "1.0.0"
+slug: retroarch-content-server
+description: Serve your ROM library to RetroArch's Content Downloader on every device
+url: https://github.com/dgaus/ha-apps
+arch:
+  - amd64
+  - aarch64
+init: false
+ports:
+  8090/tcp: 8090
+ports_description:
+  8090/tcp: Content server — set RetroArch's core_updater_buildbot_assets_url to http://<home-assistant-ip>:8090/assets/
+map:
+  - type: media
+    read_only: true
+  - type: share
+    read_only: true
+options:
+  content_dir: /media/roms
+  exclude:
+    - "*.dat"
+    - "*.nfo"
+    - "*.txt"
+  rescan_interval: 3600
+schema:
+  content_dir: str
+  bios_dir: str?
+  exclude:
+    - str
+  rescan_interval: int(60,86400)
+  log_requests: bool?
+startup: application
+boot: auto
